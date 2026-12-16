@@ -1,1 +1,0 @@
-logon system minimum CRTC0 : does boot, without other register

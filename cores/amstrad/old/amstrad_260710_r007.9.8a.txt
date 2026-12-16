@@ -1,4 +1,0 @@
-CRTC1 write mask
-Point barre
-
-bruclee ok, arkanoid ok

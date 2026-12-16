@@ -1,1 +1,0 @@
-tempest @50Hz
