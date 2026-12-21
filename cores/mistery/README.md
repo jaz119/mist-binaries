@@ -1,44 +1,34 @@
-# MiSTery - An Atari ST/STe core for the [MiST board](https://github.com/mist-devel/mist-board/wiki)
+MiSTery for MiST (with improved Ethernet / EtherNEC support)
+============================================================
 
-## Features:
+This is a custom build of the MiSTery Atari ST/STe core featuring full RTL8019AS-based Ethernet emulation on the cartridge port (EtherNEC compatible).
 
-- Cycle accurate STe GLUE+MMU combo (re-created from the [original schematics](https://www.chzsoft.de/asic-web/))
-- Cycle accurate [FX68K CPU core](https://github.com/ijor/fx68k)
-- Cycle accurate Blitter offered by Jorge Cwik
-- Mostly cycle accurate shifter based on [schematics made from reverse engineering](http://www.atari-forum.com/viewtopic.php?t=29658)
-- MegaSTe 16 MHz CPU mode
-- Turbo bus - double RAM access speed
-- RAM size up to 14MB
-- Support for all TOS versions
-- 2 Floppy disc drives
-- ACSI hard disc support
-- Viking compatible hi-res monochrome card support
-- [Real IKBD](https://github.com/harbaum/ikbd) with HD63701 MCU
-- Real MIDI input/output using MiST's UART pins
-- Serial/parallel port redirect to USB
-- Internal Cubase dongle
-- Gauntlet type 4 joystick interface support
-- STe controller port support
-- RP5C15 RTC Chip
-- Ethernet interface in cartridge port (Ethernec) support
-- [USB-RTC](https://github.com/mist-devel/mist-board/wiki/UsbRtc) support
-- Optional scandoubled/YPbPr video output
+Why this build?
+=====================
 
-## Usage:
+The initial implementation of EtherNEC in MiSTery was simplified and proved unstable under real-world network loads.
+In this build, it has been replaced by a full-fledged RTL8019AS IP core. This ensures reliable network operation when using standard Atari ST drivers (such as ENEC.STX for STinG/MiNTNet).
 
-Put the core.rbf and the TOS as tos.img to the SD-Card. TOS/hard disc/floppy images are selectable in the OSD (F12).
-With F11, you can toggle between normal and STe joystick ports.
+Requirements
+=====================
 
-## Current issues/limitations:
+- Requires [firmware](https://github.com/jaz119/mist-firmware/releases/tag/latest-build) with the updated NIC API and CDC-ECM USB network driver support.
+- A *USB CDC-ECM* compatible network adapter connected to the MiST board (Realtek based 1-2.5 GbE USB dongle).
+- Standard MiSTery setup (tos.img on the root of a FAT32/exFAT SD card).
 
-- No RAM cache for Mega STe (but the cache control selects turbo bus speed)
-- Only fake LMC1992
-- PAL clock only (32.084 MHz)
-- Since Jagpads have 21 buttons, not all are mapped to MiST controllers when using STe game ports
-- No STe paddle handling (but it has 0 software support)
 
-## Thanks to:
+Build Notes & Limitations
+=====================
 
-- Till Harbaum for the MiST board, original MiST core, new IKBD code
-- Jorge Cwik for the FX68K CPU core, FX ST Blitter code and shifter decap
-- Christian Zietz for recovering the schematics of the GSTMCU
+Due to the FPGA logic/memory constraints on the original MiST board (Cyclone III EP3C25), the *TG68K* (68020 CPU option) **was disabled**
+during synthesis to accommodate the full RTL8019AS IP block. Only the 68000 (fx68k) CPU mode is available.
+
+Files
+=====================
+
+- **mistery_mist_eth.rbf** — MiSTery core with full RTL8019AS Ethernet support.
+
+Upstream
+=====================
+
+Based on gyurco/MiSTery.

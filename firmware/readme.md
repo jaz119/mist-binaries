@@ -1,24 +1,33 @@
-MIST Firmware
-=============
+Custom MiST Firmware
+=====================
 
-These are the binary releases of the MIST firmware.
+This is a custom build of the MiST firmware from the *clean* branch of *jaz119/mist-firmware*,
+refactored to remove outdated code, reduce Flash/RAM usage, and improve USB and network performance.
 
-See the [wiki](https://github.com/mist-devel/mist-board/wiki) for [details how to install it](https://github.com/mist-devel/mist-board/wiki/HowToInstallTheFirmware).
+Key Improvements
+=====================
 
-Please read the txt file accompaning the firmware to check whether this update is of any benefit for your use case. In many cases updates only affect certain cores.
+- New standard CDC-ECM USB network driver (compatible with Realtek-based 1–2.5 GbE adapters) and unified NIC API supporting *X-Surf 10* in Minimig-AGA and *EtherNEC/NetUSBee* in MiSTery.
+- Optimized USB Stack: Interrupt-driven MAX3421e handling (INT pin instead of SPI polling), improved hub event handling, better HID compatibility in Report mode, and robust retry/NAK timeouts.
+- Storage & Core Loading: Updated FatFs (0.16), SD card hot-swap support, faster FPGA core loading, and full ACSI/ICD/SCSI-2 support with hot-swappable images for Atari ST.
+- Reduced Memory Footprint: Legacy V1/ST core support, and unused memory-heavy drivers (ASIX/PL2303) are removed or disabled by default (see the full changelog and memory stats in the clean branch README).
 
-Important note
-==============
+Files
+=====================
 
-Firmware versions up and until 230705 has a bug which might prevent a successful upgrade. After the upgrade fails, the only way is to de-brick MiST is the SAM-BA or JTAG method.
-An intermediate firmware (firmware_231214-intermediate) was created, which fixes the bug, and has a higher chance for a successful upgrade from earlier versions.
-So if you're upgrading from a version before 231214, then upgrade first to 231214-intermediate, then go for the latest release.
+- *firmware.upg* — Firmware update file for flashing directly via the MiST OSD menu.
+- *firmware.bin* — Raw binary image for flashing via USB (SAM-BA / BOSSA) or JTAG.
+- mist.inf — Windows driver information file for USB flashing mode.
 
 Unbricking
-==========
+=====================
 
-If the update went wrong, there's several possibilities to restore the firmware to a working state:
+If an OSD update fails, the board can be recovered using firmware.bin via:
+- USB with official SAM-BA
+- USB with BOSSA
+- JTAG
 
-- Via USB with the official [SAM-BA](https://github.com/mist-devel/mist-board/wiki/HowToInstallTheFirmware#updating-the-io-controller-via-sam-ba-under-windows)
-- Via USB with [BOSSA](https://www.shumatech.com/web/products/bossa)
-- Via [JTAG](https://github.com/mist-devel/mist-board/wiki/HowToInstallTheFirmware#updating-the-io-controller-via-jtag)
+Upstream
+=====================
+
+Based on mist-devel/mist-firmware.
